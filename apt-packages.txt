@@ -21,7 +21,7 @@ ethtool
 fail2ban
 xclip
 wl-clipboard
-p7zip-full
+7zip
 unzip
 icoutils
 imagemagick
