@@ -51,7 +51,7 @@ s00_execute() {
     local mem_gb
     mem_gb="$(mem_total_gb)"
     if [ "$mem_gb" -lt 4 ]; then
-        log_warning "Only ${mem_gb}GB RAM. GNOME 49 wants ≥4GB; expect sluggishness."
+        log_warning "Only ${mem_gb}GB RAM. GNOME wants ≥4GB; expect sluggishness."
     fi
 
     log_info "checking for pending apt upgrades…"

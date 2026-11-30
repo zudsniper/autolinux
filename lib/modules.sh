@@ -30,7 +30,7 @@ MODULE_ORDER=(
     chrome 1password signal discord spotify localsend rustdesk steam obs kate vlc transmission claude-desktop
     vscode cursor gh docker portainer nvm pyenv uv claude-code cloudflared virtualization
     ufw yubikey openvpn timeshift kleopatra
-    ckb-next piper
+    nvidia ckb-next piper
     notify-services
 )
 

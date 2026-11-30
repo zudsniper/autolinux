@@ -90,6 +90,35 @@ else
 fi
 
 echo
+echo "==> nvidia: GPU detection from sysfs"
+PCI="$(mktemp -d)"
+mkdir -p "$PCI/0000:00:02.0" "$PCI/0000:01:00.0" "$PCI/0000:01:00.1"
+echo 0x8086 > "$PCI/0000:00:02.0/vendor"; echo 0x030000 > "$PCI/0000:00:02.0/class"   # Intel iGPU
+echo 0x10de > "$PCI/0000:01:00.1/vendor"; echo 0x040300 > "$PCI/0000:01:00.1/class"   # NVIDIA HDMI audio only
+if ( AUTOLINUX_SYS_PCI="$PCI"; source "$REPO_DIR/modules/nvidia.sh"; _has_nvidia_gpu ); then
+    _bad "NVIDIA audio function alone is not a GPU"
+else
+    _ok "NVIDIA audio function alone is not a GPU"
+fi
+if ( AUTOLINUX_SYS_PCI="$PCI"; source "$REPO_DIR/modules/nvidia.sh"; mod_detect ); then
+    _ok "no NVIDIA GPU: module reads as installed (nothing to do)"
+else
+    _bad "no NVIDIA GPU: module reads as installed (nothing to do)"
+fi
+echo 0x10de > "$PCI/0000:01:00.0/vendor"; echo 0x030000 > "$PCI/0000:01:00.0/class"   # NVIDIA VGA
+if ( AUTOLINUX_SYS_PCI="$PCI"; source "$REPO_DIR/modules/nvidia.sh"; _has_nvidia_gpu ); then
+    _ok "NVIDIA display device is detected"
+else
+    _bad "NVIDIA display device is detected"
+fi
+if ( AUTOLINUX_SYS_PCI="$PCI" AUTOLINUX_NVIDIA_DRIVER=nvidia-driver-0-not-a-package; source "$REPO_DIR/modules/nvidia.sh"; mod_detect ); then
+    _bad "pinned driver that isn't installed reads as missing"
+else
+    _ok "pinned driver that isn't installed reads as missing"
+fi
+rm -rf "$PCI"
+
+echo
 echo "==> runner: dry-run never calls mod_install"
 FAKE="$(mktemp -d)"
 trap 'rm -rf "$FAKE"' EXIT

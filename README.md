@@ -1,6 +1,6 @@
 # autolinux
 
-Rebuilds my Ubuntu workstation: **Ubuntu 25.10, GNOME 49 on Wayland**, with Ringboard, Tiling Shell, kitty and the usual apps. Every piece is a small module that checks the live system first, so re-running is always safe. You can pick modules from a checklist or drive everything with flags.
+Rebuilds my Ubuntu workstation: **Ubuntu 26.04 LTS / 25.10, GNOME 50 / 49 on Wayland**, with Ringboard, Tiling Shell, kitty and the usual apps. Every piece is a small module that checks the live system first, so re-running is always safe. You can pick modules from a checklist or drive everything with flags.
 
 ## Quick install (one line)
 
@@ -127,7 +127,8 @@ Selection is applied in order: profile (or `--only`), then `--with`, then `--wit
 | dev | `portainer` | opt-in | Portainer CE container |
 | security | `ufw`, `timeshift` | minimal, full | UFW (installed; enabled only with `AUTOLINUX_UFW_ENABLE=1`), Timeshift |
 | security | `yubikey`, `openvpn`, `kleopatra` | full | ykman, pcscd, age + age-plugin-yubikey; OpenVPN; Kleopatra |
-| hardware | `ckb-next`, `piper` | full | Corsair and gaming-mouse drivers |
+| hardware | `nvidia` | full | NVIDIA driver via `ubuntu-drivers` (does nothing without an NVIDIA GPU; pin a branch with `AUTOLINUX_NVIDIA_DRIVER=nvidia-driver-595-open`) |
+| hardware | `ckb-next`, `piper` | full | Corsair and gaming-mouse drivers (ckb-next from the Ubuntu archive, PPA only as a fallback) |
 | extras | `notify-services` | opt-in | Discord startup ping + disk monitor (gists; needs a webhook) |
 
 ### Base apt packages
@@ -254,7 +255,7 @@ Nothing here forces Xorg anymore. If an older autolinux run left `WaylandEnable=
 ./tests/state-machine.sh   # state.json, detect helpers, bootstrap CLI
 ```
 
-Validation so far is shellcheck, both suites, and `--dry-run` on the reference machine (every module detects as set up). A full fresh install hasn't been run in a VM yet.
+Validation so far is shellcheck, both suites, and `--dry-run` on the reference machine (Ubuntu 25.10; every module detects as set up). For Ubuntu 26.04 LTS, every apt package name and the GNOME 50 extension releases were checked against the archive and extensions.gnome.org, and `essentials` + `base-packages` were installed in an `ubuntu:26.04` container. A full fresh desktop install hasn't been run yet.
 
 ## License
 
